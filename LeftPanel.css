@@ -1,0 +1,210 @@
+.left-panel {
+    width: 240px;
+    background-color: #ffffff;
+    color: #e7e7e7;
+    border-right: 1px solid #000000;
+    /* Remove top padding, it will be handled by the sticky controls */
+    padding: 0 3px 10px 9px;
+    overflow-y: auto;
+    height: 100%;
+    margin-top: 5px;
+}
+
+.panel-controls {
+    /* --- MODIFICATIONS TO MAKE THE CONTROLS STICKY --- */
+    position: sticky;
+    top: 0;
+    z-index: 10; /* Ensures the controls stay above scrolling content */
+    background-color: #ffffff; /* Matches panel background to hide content scrolling underneath */
+    padding-top: 10px; /* Adds space above the controls */
+    /* --- END MODIFICATIONS --- */
+
+    display: flex;
+    margin-bottom: 5px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+
+.panel-header {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.control-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.control-button {
+    background: none;
+    border: none;
+    color: #5a5959;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 6px 7px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s, color 0.2s;
+    border: 1px dashed #00000026;
+}
+
+.control-button:hover {
+    background-color: #e4e4e4;
+    color: #3e3e3e;
+}
+
+.category-section {
+    margin-bottom: 15px;
+    padding: 5px;
+    background-color: #f1f4ff;
+    border-radius: 10px;
+}
+
+
+
+.category-header {
+    display: flex;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 7px;
+    color: #606060;
+    cursor: pointer;
+}
+
+.category-header:hover {
+  color: #343434;
+}
+
+.category-icon {
+  font-size: 22px;
+}
+
+.category-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-items.expanded {
+  display: flex;
+}
+
+.category-items.collapsed {
+  display: none;
+}
+
+.node-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  cursor: move;
+  transition: background-color 0.2s;
+  border: 2px solid rgb(255, 255, 255);
+}
+
+.node-item:hover {
+    border: 2px solid #969696;
+    color: #fff;
+}
+
+.node-icon {
+  font-size: 22px;
+}
+
+.node-info {
+  flex-grow: 1;
+}
+
+.node-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #3f3f3f;
+}
+
+.node-subtitle {
+  font-size: 12px;
+  color: #888;
+}
+
+
+/* Add these styles to your LeftPanel.css file */
+
+.category-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    cursor: pointer;
+    background-color: #dbe3fc00;
+    border-bottom: 3px solid #e2e8f0;
+    transition: background-color 0.2s;
+    border-radius: 10px;
+}
+
+.category-header:hover {
+    background-color: #dbe3fc;
+}
+
+.category-title-group {
+  display: flex;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.category-toggle-icon {
+  color: #718096; /* A neutral gray for the icon */
+}
+
+
+
+/* ---- search  */
+
+
+
+
+/* --- Search Bar Styles --- */
+.search-container {
+  position: relative;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 10px 8px 35px; /* Add left padding for the icon */
+  border-radius: 5px;
+  border: 1px solid #444;
+  /* background-color: #2a2a2a; */
+  color: #e0e0e0;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.search-input::placeholder {
+  color: #888;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  pointer-events: none; /* Make the icon non-interactive */
+}

@@ -1,0 +1,83 @@
+.workflow-name-display{
+    color: #493D9E;
+    font-weight: bold;
+    margin: 0 10px;
+}
+
+
+.react-flow {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    z-index: 0;
+    background: white;
+}
+
+
+.edit-icon{
+    margin-left: 10px;
+}
+
+
+/* src/pages/WorkflowNameEditor.css */
+
+.workflow-name-display {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #493D9E;
+    font-weight: bold;
+    margin: 0 10px;
+  
+  /* --- MODIFIED: Constrain the width of the component --- */
+  /* This ensures that the component itself doesn't grow too wide */
+  max-width: 230px; 
+  min-width: 150px;
+}
+
+.workflow-name-display:hover {
+      background-color: #e7e7e7;
+
+}
+
+.workflow-name-display .edit-icon {
+  color: #999;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  flex-shrink: 0; /* Prevents the icon from being squeezed */
+  margin-left: 8px;
+}
+
+.workflow-name-display:hover .edit-icon {
+  opacity: 1;
+}
+
+.workflow-name-input {
+  background-color: #2a2a2e;
+  border: 1px solid #555;
+  color: #f0f0f0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  outline: none;
+  width: 300px;
+}
+
+.workflow-name-input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* --- MODIFIED: CSS rules for text truncation --- */
+.workflow-name-text {
+  white-space: nowrap;      /* Keep the text on a single line */
+  overflow: hidden;         /* Hide the overflowing text */
+  text-overflow: ellipsis;  /* Add the "..." at the end */
+}

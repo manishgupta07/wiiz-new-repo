@@ -1,0 +1,30 @@
+
+/* src/components/CustomEdge.css */
+
+.edgebutton-foreignobject {
+  /* This allows the button to be clicked */
+  pointer-events: all;
+}
+
+.edgebutton {
+  width: 20px;
+  height: 20px;
+  background: #f43f5e; /* A reddish color for delete */
+  border: 1px solid #be123c;
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); /* Softer shadow */
+}
+
+.edgebutton:hover {
+  transform: scale(1.15);
+  background: #be123c;
+}
+

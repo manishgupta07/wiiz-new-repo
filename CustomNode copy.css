@@ -1,0 +1,275 @@
+
+/* src/components/CustomNode.css */
+
+.custom-node-body {
+  background-color: #ffffff; /* White background for nodes */
+  border: 1px solid #adb5bd; /* Lighter border */
+  border-radius: 12px;
+  /* padding: 10px 15px; */
+  min-width: 200px;
+  font-family: sans-serif;
+  color: #212529; /* Dark text */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Softer shadow */
+  position: relative;
+}
+
+
+.custom-node-body:hover {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  transform: translateY(-2px);
+}
+
+
+.node-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.node-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.node-title {
+    font-weight: bold;
+    font-size: 14px;
+    color: #5a5959;
+}
+
+.node-subtitle {
+  font-size: 10px;
+  color: #5d5e60; /* Muted text */
+}
+
+.node-close-button {
+  background: none;
+  border: none;
+  color: #adb5bd; /* Light gray icon */
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.node-close-button:hover {
+  color: #212529; /* Darker on hover */
+}
+
+/* Style the connection handles */
+.custom-handle {
+  width: 12px !important;
+  height: 12px !important;
+  background-color: #f8f9fa !important; /* Light background for handles */
+  border: 2px solid #adb5bd !important; /* Lighter border */
+  border-radius: 50% !important;
+}
+
+.custom-handle.react-flow__handle-left {
+  left: -7px !important;
+}
+
+.custom-handle.react-flow__handle-right {
+    top: 39px !important;
+    right: -6px;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+.custom-node-body.status-running {
+  animation: pulse 2s infinite;
+}
+
+
+
+/* ------------------------------------------debugging  */
+
+
+
+
+
+
+/* src/components/CustomNode.css */
+
+
+.custom-handle {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-width: 2px;
+  border-style: solid;
+}
+
+.node-content {
+  padding: 12px;
+}
+
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.node-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.node-title {
+  font-size: 1rem;
+}
+
+.node-close-button {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 20px;
+  padding: 0;
+  line-height: 1;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.node-close-button:hover {
+  color: #ef4444; /* Red */
+  opacity: 1;
+}
+
+.node-subtitle {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* --- NEW: Individual Node Run Button --- */
+.node-run-button {
+  position: absolute;
+  top: -12px;
+  right: 20px; /* Position it next to the close button */
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+  color: #666;
+}
+
+.node-run-button:hover {
+  background: #f0f0f0;
+  border-color: #999;
+  color: #22c55e; /* Green on hover */
+}
+
+
+/* --- NEW: Animation for the 'running' state --- */
+@keyframes pulse-border {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); /* green-500 with opacity */
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.custom-node-body.status-running {
+  animation: pulse-border 2s infinite;
+}
+
+
+/* ---------------milvus  */
+
+
+/* Add these new styles to your CustomNode.css file */
+
+.handle-label {
+  position: absolute;
+  font-size: 10px;
+  color: #6b7280;
+  background-color: transparent;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.handle-label.top {
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.handle-label.bottom {
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tool-handle {
+  border-color: #64748b !important; /* Matches 'Utilities' color from your nodeData */
+}
+
+.embedding-handle {
+  border-color: #6366f1 !important; /* Matches 'Embeddings' color from your nodeData */
+}
+
+
+/*  ---------------- */
+
+
+
+
+
+/* Add/update these styles in your CustomNode.css file */
+
+.handle-label {
+  position: absolute;
+  font-size: 10px;
+  color: #6b7280;
+  background-color: transparent;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* The style for ".handle-label.top" has been removed */
+
+.handle-label.bottom {
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* The style for ".tool-handle" has been removed */
+
+.embedding-handle {
+  border-color: #6366f1 !important; /* Matches 'Embeddings' color from your nodeData */
+}

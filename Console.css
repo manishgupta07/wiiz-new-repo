@@ -1,0 +1,239 @@
+/* src/components/Console.css (Light Mode Version) */
+
+/* Define color variables for consistency */
+:root {
+  /* --- Light Mode Palette --- */
+  --console-bg: #ffffff;
+  --console-header-bg: #f0f0f0;
+  --console-border: #dcdcdc;
+  --text-color: #212121; /* Dark grey for main text */
+  --text-color-light: #007bff; /* A standard bright blue for accents */
+  --text-color-dim: #6c757d; /* A muted grey for less important text */
+  --color-success: #28a745;
+  --color-success-bg: rgba(40, 167, 69, 0.15);
+  --color-error: #dc3545;
+  --color-error-bg: rgba(220, 53, 69, 0.15);
+  --color-info: #17a2b8;
+  --color-warning: #ffc107;
+  --tab-active-bg: #ffffff; /* Same as the main background */
+  --tab-inactive-bg: #f0f0f0; /* Same as the header background */
+}
+
+.console-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 250px;
+  background-color: var(--console-bg);
+  border-top: 1px solid var(--console-border);
+  display: flex;
+  flex-direction: column;
+  transition: height 0.3s ease-in-out;
+  z-index: 10;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05); /* Add a subtle shadow for depth */
+}
+
+.console-panel.closed {
+  height: 40px; /* Height of the header */
+}
+
+.console-header {
+  height: 40px;
+  background-color: #f8fbff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--console-border); /* Add border for separation */
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+}
+
+.toggle-arrow {
+  color: var(--text-color);
+  transition: transform 0.3s ease;
+}
+
+.toggle-arrow.open {
+  transform: rotate(0deg);
+}
+
+.console-panel.closed .toggle-arrow {
+  transform: rotate(-90deg);
+}
+
+
+/* --- TAB STYLES (Light Mode) --- */
+.console-tabs {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.console-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 15px;
+  height: 100%;
+  border: none;
+  background-color: var(--tab-inactive-bg);
+  color: var(--text-color-dim);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  font-size: 14px;
+}
+
+.console-tab:hover {
+  background-color: #e0e0e0; /* Lighter grey for hover */
+  color: var(--text-color);
+}
+
+.console-tab.active {
+  background-color: var(--console-bg); /* White background for active tab */
+  color: var(--text-color);
+  border-bottom: 2px solid var(--text-color-light); /* Blue accent line */
+}
+
+.log-count {
+  background-color: #e0e0e0; /* Light grey background */
+  color: var(--text-color-dim); /* Muted text color */
+  border-radius: 10px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.workflow-stats {
+  color: var(--text-color-dim);
+  font-size: 13px;
+}
+
+
+/* --- CONSOLE BODY AND LOGS (Light Mode) --- */
+.console-body {
+  flex-grow: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.log-container,
+.output-viewer {
+  height: 100%;
+  overflow-y: auto;
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+  font-size: 13px;
+  color: var(--text-color);
+}
+
+.log-entry-console {
+  display: flex;
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--console-border);
+}
+.log-entry-console:last-child {
+  border-bottom: none;
+}
+
+.log-timestamp {
+  color: var(--text-color-dim);
+  margin-right: 10px;
+}
+
+.log-level {
+  margin-right: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  min-width: 60px;
+}
+.log-level-success { color: var(--color-success); }
+.log-level-error { color: var(--color-error); }
+.log-level-info { color: var(--color-info); }
+.log-level-warning { color: #e99002; } /* Darker yellow for better contrast */
+
+.log-message {
+  color: var(--text-color);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+
+/* --- NODE OUTPUT VIEWER STYLES (Light Mode) --- */
+.output-viewer {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.output-viewer-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: var(--text-color-dim);
+  font-style: italic;
+  font-size: 14px;
+}
+
+.output-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--console-border);
+}
+
+.output-status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: #bbbbbb; /* Lighter grey default dot */
+}
+.output-status-success { background-color: var(--color-success); }
+.output-status-error { background-color: var(--color-error); }
+
+.output-node-info {
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.output-status-badge {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.output-status-badge.output-status-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+.output-status-badge.output-status-error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+pre.output-body {
+  flex-grow: 1;
+  background-color: #f8f9fa; /* Very light grey for code block */
+  border: 1px solid var(--console-border);
+  border-radius: 4px;
+  padding: 12px;
+  color: var(--text-color);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  overflow-y: auto;
+}

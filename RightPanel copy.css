@@ -1,0 +1,986 @@
+/* src/components/RightPanel.css */
+
+.right-panel {
+  width: 280px; /* A bit wider to accommodate better spacing */
+  background-color: #f8f9fa; /* Slightly off-white for a softer look */
+  color: #212529;
+  border-left: 1px solid #dee2e6;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  box-shadow: -3px 0 10px rgba(0,0,0,0.05);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  flex-shrink: 0;
+  padding-top: 20px; /* Adjust if it overlaps with a top bar */
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid #dee2e6;
+  flex-shrink: 0;
+  background-color: #ffffff;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: #adb5bd;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.close-button:hover {
+  color: #212529;
+  background-color: #e9ecef;
+}
+
+.node-info-card-static {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  margin: 10px;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.panel-tabs-right {
+  display: flex;
+  padding: 0 16px;
+  border-bottom: 1px solid #dee2e6;
+  gap: 8px;
+  background-color: #ffffff;
+}
+
+.panel-tabs-right button {
+  flex-grow: 1;
+  padding: 10px 14px;
+  background-color: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #868e96;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.panel-tabs-right button:hover {
+  color: #212529;
+  background-color: #f1f3f5;
+}
+
+.panel-tabs-right button.active {
+  color: #4a0589;
+  font-weight: 600;
+  border-bottom-color: #7e22ce;
+}
+
+.panel-content {
+    padding: 2px 16px 70px 16px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+/* --- General Form Styles --- */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #495057;
+}
+
+.form-group-right-panel input,
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background-color: #ffffff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 10px;
+  color: #212529;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 90%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #adb5bd;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #7e22ce;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+}
+
+/* --- NEW: Styles for Radio Button Group --- */
+.radio-group-rightpanel {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+
+.radio-group-rightpanel label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: normal;
+  cursor: pointer;
+}
+/* --- END NEW STYLES --- */
+
+.text-display-box {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 12px;
+  min-height: 150px;
+  color: #212529;
+  font-size: 14px;
+}
+
+.text-display-box pre {
+  margin: 0;
+  font-family: inherit;
+  color: #495057;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.edit-button, .save-button {
+  margin-top: 12px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  align-self: flex-start;
+  transition: background-color 0.2s;
+}
+
+.edit-button { background-color: #0d6efd; color: white; }
+.edit-button:hover { background-color: #0b5ed7; }
+.save-button { background-color: #198754; color: white; }
+.save-button:hover { background-color: #157347; }
+
+
+/* --- Chat Styles --- */
+.chat-container { display: flex; flex-direction: column; height: 100%; max-height: calc(100vh - 250px); }
+.chat-history { flex-grow: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 12px; }
+.chat-message { padding: 8px 12px; border-radius: 12px; max-width: 80%; word-wrap: break-word; }
+.chat-message.user { background-color: #0d6efd; color: white; align-self: flex-end; border-bottom-right-radius: 2px; }
+.chat-message.bot { background-color: #e9ecef; color: #212529; align-self: flex-start; border-bottom-left-radius: 2px; }
+.chat-message.bot.error { background-color: #f8d7da; color: #58151c; border: 1px solid #f1aeb5; }
+.chat-input-form { display: flex; padding-top: 10px; border-top: 1px solid #dee2e6; }
+.chat-input-form input { flex-grow: 1; border-right: none; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.chat-input-form button { background-color: #0d6efd; color: white; border: 1px solid #0d6efd; padding: 0 12px; border-top-right-radius: 6px; border-bottom-right-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.chat-input-form button:hover { background-color: #0b5ed7; }
+.chat-input-form button:disabled { background-color: #adb5bd; cursor: not-allowed; border-color: #adb5bd; }
+.chat-message.loading { display: flex; gap: 5px; align-items: center; }
+.chat-message.loading span { width: 8px; height: 8px; background-color: #adb5bd; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
+.chat-message.loading span:nth-of-type(1) { animation-delay: -0.32s; }
+.chat-message.loading span:nth-of-type(2) { animation-delay: -0.16s; }
+@keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1.0); } }
+
+/* --- File Upload Area Styles --- */
+.readonly-input { background-color: #e9ecef; color: #868e96; cursor: not-allowed; }
+.upload-area { border: 2px dashed #ced4da; border-radius: 8px; padding: 16px; background-color: #ffffff; transition: border-color 0.2s, background-color 0.2s; }
+.upload-area.drag-over { border-color: #7e22ce; background-color: #f3e8fd; }
+.choose-file-btn { width: 100%; background-color: #5f52c0; font-weight: 500; }
+.choose-file-btn:hover:not(:disabled) { background-color: #5348aa; }
+.file-selection-stage { display: flex; flex-direction: column; gap: 12px; }
+.selected-file-info { display: flex; align-items: center; gap: 8px; flex-grow: 1; min-width: 0; }
+.selected-file-info span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.selection-actions { display: flex; gap: 10px; }
+.upload-button { padding: 10px 15px; color: white;     background-color: #bcbaba;border: none; border-radius: 6px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.2s ease; }
+.upload-confirm-btn { flex-grow: 1; background-color: #198754; }
+.upload-confirm-btn:hover:not(:disabled) { background-color: #157347; }
+.cancel-button { padding: 10px 15px; background-color: #6c757d; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background-color 0.2s ease; }
+.cancel-button:hover:not(:disabled) { background-color: #5c636a; }
+.status-badge { background-color: #e0f2fe; color: #0c549c; border-radius: 12px; padding: 3px 10px; font-size: 12px; font-weight: 500; margin-left: auto; flex-shrink: 0; }
+
+
+/* --- Enhanced Knowledge Base UI --- */
+.knowledge-base-section {
+  margin-top: 24px;
+  border-top: 1px solid #dee2e6;
+  padding-top: 16px;
+}
+
+.knowledge-base-section h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #343a40;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.kb-loading { display: flex; align-items: center; gap: 8px; color: #6c757d; padding: 20px; justify-content: center; }
+.kb-loading .spinner { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.kb-file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* Space between cards */
+}
+
+.kb-file-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  cursor: pointer; /* Changed from grab for better click affordance */
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.kb-file-list li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  border-color: #ced4da;
+  cursor: grab; /* Hint that it can be dragged */
+}
+
+.kb-file-list li.dragging {
+  opacity: 0.6;
+  background-color: #eef8ff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+  cursor: grabbing;
+}
+
+.kb-file-counter {
+  font-weight: 600;
+  font-size: 14px;
+  color: #adb5bd;
+  align-self: flex-start; /* Aligns with the top of the details */
+  padding-top: 2px;
+}
+
+.kb-file-details {
+  flex-grow: 1;
+  min-width: 0; /* Important for flexbox text truncation */
+}
+
+/* Hide the verbose labels like "File Name:" */
+.kb-file-details p strong {
+  display: none;
+}
+
+/* Style the file name to be prominent */
+.kb-file-details p:first-child {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #212529;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Group the metadata (type, date) together */
+.kb-file-details p:not(:first-child) {
+  display: inline-block;
+  margin: 0;
+  font-size: 12px;
+  color: #6c757d;
+  margin-right: 12px;
+}
+
+/* Hide the long URL, it's available on hover via title attr */
+.kb-file-url {
+  display: none !important;
+}
+
+.kb-empty {
+  padding: 20px;
+  text-align: center;
+  color: #868e96;
+  font-style: italic;
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.form-group .error-message {
+  color: #d9534f; /* A reddish error color */
+  font-size: 0.8em;
+  margin-top: 5px;
+  line-height: 1.4; /* Improve readability of wrapped text */
+  word-wrap: break-word; /* Legacy fallback for older browsers */
+  overflow-wrap: break-word; /* Standard property to wrap long words */
+}
+
+.readonly-input,
+.text-display-box pre {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: pre-wrap; /* Allows wrapping but preserves whitespace */
+}
+
+
+.form-group-rightpanel input, .form-group textarea, .form-group select {
+    width: 90%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+    
+}
+
+#text-content{
+  display: flex;
+  margin: 10px;
+  min-width: 230px;
+
+}
+
+
+/* Add these new styles to your existing RightPanel.css file */
+
+/* --- Styles for Guardrail Node Action Button --- */
+
+/* This container will hold the label and the button, aligning them on the same line. */
+.label-with-action {
+  display: flex;
+  justify-content: space-between; /* Pushes the label left and button right */
+  align-items: center;            /* Vertically aligns them */
+  width: 100%;
+}
+
+/* You might need to adjust the default label margin if it interferes.
+   This ensures the label inside our new container doesn't have extra bottom margin. */
+.label-with-action label {
+  margin-bottom: 0;
+}
+
+/* This styles the <a> tag to look like a neat, clickable button. */
+.action-button {
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #000000;
+    /* background-color: #ebebeb; */
+    border: 1px solid #d1dce5;
+    border-radius: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Adds a hover effect for better user feedback */
+.action-button:hover {
+    background-color: #5f52c0;
+    /* border-color: #b0c0d0; */
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 4px 4px 3px 1px rgb(0 0 0 / 9%);
+}
+
+/* -------------------- */
+
+
+/* src/components/RightPanel.css */
+
+/* --- Styles for Schedule Trigger Node --- */
+
+/* Styles for each row containing HH:MM:SS inputs and the remove button */
+.multi-input-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+/* Styles for the individual hour, minute, and second input fields */
+.multi-input-row input {
+  width: 50px; /* A fixed width suitable for 2-digit numbers */
+  text-align: center;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Styles for the colon (:) separators between time inputs */
+.multi-input-row span {
+    font-weight: bold;
+    color: #555;
+}
+
+/* Styles for the "X" button to remove a time entry */
+.remove-time-btn {
+  background: transparent;
+  border: none;
+  color: #ff4d4f; /* A noticeable red color for deletion */
+  cursor: pointer;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease-in-out;
+}
+
+.remove-time-btn:hover {
+  color: #c43436; /* Darker red on hover */
+}
+
+/* --- Styles for the "+ Add Time" Button --- */
+.add-time-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 8px;
+  background-color: #f0f0f0; /* Light, neutral background */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #333; /* Dark text for readability */
+  transition: background-color 0.2s ease-in-out;
+}
+
+.add-time-btn:hover {
+  background-color: #e0e0e0; /* Slightly darker on hover for feedback */
+}
+
+
+
+
+/* ---------------------------------------------------------------  */
+/* --- NEW CSS FOR MULTI-FILE READER NODE --- */
+
+/* Container for files already added to the node config */
+.configured-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  margin-top: 5px;
+}
+
+/* Container for files selected but not yet uploaded */
+.staged-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+  background-color: #f0f8ff; /* Light blue to indicate "in-progress" */
+  border: 1px solid #cce5ff;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+/* Reusable component for displaying a file entry */
+.file-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e9ecef;
+  border-radius: 16px; /* More pill-shaped */
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  word-break: break-all;
+  border: 1px solid #dee2e6;
+}
+
+/* The filename text inside the chip */
+.file-chip span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 1;
+}
+
+/* The small 'x' remove button inside the chip */
+.file-chip button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.file-chip button:hover {
+  color: #212529;
+}
+
+/* Specific styling for the main drag-and-drop area when in multi-file mode */
+.upload-area.multiple {
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Container for the 'Choose Files' and 'Choose Folder' buttons */
+.upload-buttons-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* Section that appears to show staged files before upload */
+.staged-files-section {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e9ecef;
+}
+
+/* Style for KB files that are already included in the node's config */
+.kb-file-list li.selected {
+  background-color: #e6f7ff;
+  border-color: #91d5ff;
+  cursor: not-allowed; /* Indicate it can't be selected again */
+  opacity: 0.7;
+}
+
+/* Ensure the hover effect doesn't override the selected style */
+.kb-file-list li.selected:hover {
+  transform: none;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+
+
+
+
+
+
+
+
+
+
+/*  agent */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.agent-hr {
+  border: none;
+  border-top: 1px solid #e0e0e0;
+  margin: 16px 0;
+}
+
+.agent-sub-panel {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.agent-sub-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: #f8fafc;
+  cursor: pointer;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.agent-sub-panel-header:hover {
+  background-color: #f1f5f9;
+}
+
+.agent-sub-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.agent-sub-panel-content {
+  padding: 12px;
+  background-color: #ffffff;
+}
+
+.tool-config-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background-color: #fdfdfd;
+}
+
+.tool-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.tool-header h5 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* -- file reader */
+
+
+/* --- CSS for the URL Input Field in the Right Panel --- */
+
+/* This is the main container for the text input and the "Add" button.
+   Using flexbox makes it easy to align them side-by-side. */
+.input-with-button {
+  display: flex;
+  align-items: stretch; /* Makes input and button the same height */
+  margin-top: 6px;      /* A little space below the label */
+}
+
+/* Styling for the URL text input field */
+.input-with-button input[type="text"] {
+  flex-grow: 1; /* Allows the input to take up all available space */
+  border: 1px solid #d1d5db; /* A standard light gray border */
+  padding: 8px 10px;
+  font-size: 14px;
+  border-radius: 5px 0 0 5px; /* Rounds the left corners */
+  border-right: none; /* Removes the border where it meets the button */
+  outline: none; /* Removes the default browser outline on focus */
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background-color: #fff;
+  color: #333;
+}
+
+/* Adds a subtle blue glow on focus to indicate it's active */
+.input-with-button input[type="text"]:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 1px #4f46e5;
+}
+
+/* Styling for the "Add" button next to the input */
+.input-with-button button {
+  padding: 8px 15px;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: #4f46e5; /* A nice indigo/blue for the primary action */
+  color: white;
+  border: 1px solid #4f46e5;
+  border-radius: 0 5px 5px 0; /* Rounds the right corners */
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap; /* Prevents text from wrapping */
+}
+
+/* Darker background on hover for visual feedback */
+.input-with-button button:hover {
+  background-color: #4338ca;
+}
+
+/* Styling for the button when it's disabled (e.g., input is empty) */
+.input-with-button button:disabled {
+  background-color: #e5e7eb; /* A light gray for disabled state */
+  border-color: #d1d5db;
+  color: #9ca3af; /* Muted text color */
+  cursor: not-allowed;
+}
+
+/* Ensure the label above the input has consistent styling */
+.form-group-rightpanel label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.form-group-rightpanel {
+    margin-bottom: 1rem;
+}
+
+/* outlook */
+
+
+
+
+
+
+/* src/components/RightPanel.css */
+
+/* --- Add these new styles --- */
+.login-section {
+  margin-bottom: 20px;
+}
+
+.login-section h4 {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.login-button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.login-button.outlook {
+  background-color: #0078D4;
+  color: white;
+}
+
+.login-button.outlook:hover:not(:disabled) {
+  background-color: #005a9e;
+}
+
+.login-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e6f4ea;
+  color: #2e7d32;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 500;
+  border: 1px solid #c8e6c9;
+}
+
+.login-success svg {
+  color: #4caf50;
+}
+
+.login-note {
+  font-size: 12px;
+  color: #666;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.agent-hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 20px 0;
+}
+/* --- End of new styles --- */
+
+/* src/components/RightPanel.css */
+
+/* --- Add the following styles to the end of your file --- */
+
+/* --- Outlook Composer Modal Styles --- */
+
+.composer-modal {
+  width: 90%;
+  max-width: 720px;
+  min-width: 500px;
+  height: 550px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.composer-modal .modal-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.composer-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+}
+
+.composer-header-fields {
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 4px;
+}
+
+.composer-field {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 8px 0;
+}
+
+.composer-field:last-child {
+  border-bottom: none;
+}
+
+.composer-field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #555;
+  padding: 0 12px;
+  width: 50px;
+  flex-shrink: 0;
+}
+
+.composer-field input[type="text"] {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  background-color: transparent;
+  padding: 4px;
+  color: #333;
+}
+
+.composer-field.subject input {
+  font-weight: 500;
+}
+
+.composer-field.subject input::placeholder,
+.composer-textarea textarea::placeholder {
+  color: #999;
+  font-weight: 400;
+}
+
+.composer-textarea {
+  flex-grow: 1;
+  padding-top: 12px;
+  display: flex;
+}
+
+.composer-textarea textarea {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+.composer-footer {
+  padding: 12px 20px;
+  border-top: 1px solid #e0e0e0;
+  background-color: #f9f9f9;
+}
+
+.send-button {
+  background-color: #0078d4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.send-button:hover {
+  background-color: #005a9e;
+}
+
+.send-button:disabled {
+  background-color: #a1a1a1;
+  cursor: not-allowed;
+}
+
+.send-button .spinner {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+/* Reusing existing modal overlay styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
