@@ -1,0 +1,891 @@
+/* Light Theme for the entire Workflow Page */
+.workflow-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background-color: #f8f9fa; /* Light background */
+  color: #212529; /* Dark text */
+}
+
+.main-content {
+  display: flex;
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.editor-wrapper {
+  flex-grow: 1;
+  height: 100%;
+  position: relative;
+}
+
+/* Toasts, Tooltips, Toolbar Styles */
+@keyframes slideInFromRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.toast-container {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  background-color: #ffffff;
+  color: #212529;
+  border-radius: 8px;
+  border-left: 5px solid #198754;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  min-width: 350px;
+  max-width: 400px;
+  animation: slideInFromRight 0.3s ease-out forwards;
+}
+
+.toast-icon {
+  color: #198754;
+  margin-right: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.toast-content {
+  flex-grow: 1;
+}
+
+.toast-title {
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0 0 4px 0;
+}
+
+.toast-message {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.4;
+  color: #495057;
+}
+
+.toast-workflow-id {
+  font-size: 12px;
+  margin: 8px 0 0 0;
+  color: #868e96;
+}
+
+.toast-workflow-id span {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #e9ecef;
+  padding: 2px 4px;
+  border-radius: 4px;
+  color: #495057;
+}
+
+.toast-action-button {
+  margin-top: 12px;
+  padding: 6px 12px;
+  background-color: #e9ecef;
+  border: 1px solid #dee2e6;
+  color: #212529;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.toast-action-button:hover {
+  background-color: #dbe0e4;
+}
+
+.toast-close-button {
+  background: none;
+  border: none;
+  color: #adb5bd;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 16px;
+  transition: color 0.2s ease;
+}
+
+.toast-close-button:hover {
+  color: #212529;
+}
+
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  width: auto;
+  white-space: nowrap;
+  background-color: #212529;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 10px;
+  position: absolute;
+  z-index: 10;
+  bottom: 140%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.2s;
+  font-size: 12px;
+}
+
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+.tooltip-container button:disabled, .text-button:disabled {
+  color: #adb5bd !important;
+  background-color: #f8f9fa !important;
+  cursor: not-allowed;
+  border-color: #dee2e6 !important;
+}
+.tooltip-container button:disabled:hover, .text-button:disabled:hover {
+  background-color: #f8f9fa !important;
+}
+
+
+.top-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 3px 16px;
+  background-color: #f8fbff;
+  border-bottom: 1px solid #dee2e6;
+  flex-shrink: 0;
+  z-index: 10;
+  height: 40px;
+}
+
+.separator {
+  width: 1px;
+  height: 24px;
+  background-color: #dee2e6;
+  /* margin: 0 16px; */
+}
+
+.icon-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  color: #495057;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.2s, color 0.2s;
+  margin: 5px;
+}
+
+.text-button {
+  background: none;
+  border: 1px solid #ced4da;
+  color: #495057;
+  cursor: pointer;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.icon-button:hover, .text-button:hover:not(:disabled) {
+    background-color: #493D9E;
+    color: #ffffff;
+}
+
+.run-button {
+  background-color: #5f52c0;
+  color: #fff;
+  font-weight: bold;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.run-button:hover {
+  background-color: #493D9E;
+}
+
+.stop-button {
+  background-color: #be123c;
+  color: #fff;
+  font-weight: bold;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s;
+}
+
+.stop-button:hover {
+  background-color: #991b2f;
+}
+
+.zoom-level {
+  color: #868e96;
+  min-width: 45px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.toolbar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-text {
+  color: #495057;
+  font-size: 14px;
+  min-width: 40px;
+}
+
+/* Enhanced Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+.modal-content {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #212529;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  color: #adb5bd;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.modal-close-btn:hover {
+  color: #495057;
+}
+
+.modal-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 16px 24px;
+    border-bottom: 1px solid #e9ecef;
+    flex-shrink: 0;
+}
+
+.search-bar {
+    position: relative;
+    flex-grow: 1;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #adb5bd;
+}
+
+.search-bar input {
+    width: 90%;
+    padding: 8px 12px 8px 36px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #7e22ce;
+    box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.1);
+}
+
+.sort-dropdown {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #fff;
+    color: #495057;
+    cursor: pointer;
+}
+
+.modal-body {
+  padding: 8px 24px 16px;
+  overflow-y: auto;
+  color: #212529;
+}
+
+.loading-state, .error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: #868e96;
+}
+
+.error-state {
+    color: #dc3545;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.spinner {
+    animation: spin 1.5s linear infinite;
+    margin-bottom: 1rem;
+}
+
+.no-workflows-message {
+  text-align: center;
+  color: #868e96;
+  padding: 40px 0;
+}
+
+.workflow-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.workflow-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.workflow-item:not(:last-child) {
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.workflow-item:hover {
+  background-color: #f8f9fa;
+}
+
+.workflow-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-right: 1rem;
+  flex-grow: 1;
+}
+
+.workflow-name {
+  font-weight: 500;
+  color: #212529;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workflow-date {
+  font-size: 0.8rem;
+  color: #868e96;
+  margin-top: 4px;
+}
+
+.workflow-actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  background: #f1f3f5;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.execute-btn:hover {
+  background-color: #5a67d8; /* Indigo */
+  border-color: #5a67d8;
+}
+
+.load-btn:hover {
+  background-color: #7e22ce; /* Purple */
+  border-color: #a855f7;
+}
+
+.delete-btn:hover {
+  background-color: #be123c; /* Red */
+  border-color: #f43f5e;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  /* border-top: 1px solid #dee2e6; */
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pagination-button {
+  padding: 6px 12px;
+  font-size: 14px;
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  color: #495057;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.pagination-button:disabled {
+  color: #adb5bd;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.pagination-info {
+  color: #495057;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+
+/* ----------------------- execute node api */
+
+
+
+/* src/pages/Workflow_Page_Editor.css */
+
+/* ... (your existing styles) ... */
+
+/* --- ADD THESE STYLES AT THE END --- */
+
+/* Node Run Button (Play button on hover) */
+/* The parent .react-flow__node needs position: relative if it's not already */
+.node-run-button {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 28px;
+  height: 28px;
+  background-color: #2a8bf2;
+  color: white;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 10;
+}
+
+/* Show the button when hovering over the node */
+.react-flow__node:hover .node-run-button {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.node-run-button:hover {
+  background-color: #1e78de;
+  transform: scale(1.1);
+}
+
+.node-run-button svg {
+  margin-left: 2px; /* Center the play icon visually */
+}
+
+/* Status indicator transitions for nodes */
+/* This makes the colored border appear smoothly */
+.custom-node .node-body {
+  transition: border-color 0.4s ease;
+}
+
+.custom-node .node-body.status-running {
+  border-color: #3182ce; /* Blue for running */
+  box-shadow: 0 0 10px rgba(49, 130, 206, 0.7);
+}
+
+.custom-node .node-body.status-success {
+  border-color: #38a169; /* Green for success */
+  box-shadow: 0 0 10px rgba(56, 161, 105, 0.7);
+}
+
+.custom-node .node-body.status-error {
+  border-color: #e53e3e; /* Red for error */
+  box-shadow: 0 0 10px rgba(229, 62, 62, 0.7);
+}
+
+
+
+
+/* ----------- popup */
+
+
+
+
+
+
+
+
+/* src/pages/Workflow_Page_Editor.css */
+
+/* --- Day Mode: New Workflow Modal Styles --- */
+.new-workflow-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+
+.new-workflow-modal-content {
+  background: #ffffff;
+  padding: 2rem 3rem;
+  border-radius: 12px;
+  width: 80vw;
+  max-width: 1200px;
+  height: 85vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  transform: scale(0.95);
+  animation: scaleIn 0.3s forwards;
+}
+
+.new-workflow-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* margin-bottom: 2rem; */
+}
+
+.new-workflow-modal-header h1 {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #212529; /* Dark text for header */
+}
+
+/* Ensure the close button is visible in day mode */
+.modal-close-btn {
+    color: #6c757d;
+}
+.modal-close-btn:hover {
+    color: #212529;
+}
+
+
+.new-workflow-modal-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 1rem; /* for scrollbar */
+}
+
+.workflow-section {
+  margin-bottom: 2.5rem;
+}
+
+.workflow-section h2 {
+  font-size: 1.2rem;
+  color: #495057; /* Medium-dark text for section titles */
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  border-bottom: 1px solid #e9ecef; /* Light border */
+  padding-bottom: 0.5rem;
+}
+
+.workflow-box-container {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.workflow-box-container.single {
+  overflow-x: visible;
+}
+
+.workflow-box {
+  background: #f8f9fa; /* Light grey background for boxes */
+  border: 1px solid #dee2e6; /* Light grey border */
+  border-radius: 8px;
+  padding: 1.5rem;
+  min-width: 240px;
+  height: 160px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  color: #6c757d; /* Standard text color */
+  flex-shrink: 0;
+}
+
+.workflow-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+  border-color: #0d6efd; /* Primary blue for accent */
+  background: #ffffff; /* Make it pop on hover */
+}
+
+.workflow-box.blank {
+  min-width: 300px;
+  height: 180px;
+  align-items: center;
+  text-align: center;
+}
+
+.workflow-box svg {
+  margin-bottom: 1rem;
+  color: #0d6efd; /* Primary blue for icons */
+  opacity: 0.9;
+}
+
+.workflow-box h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #212529; /* Dark text for titles */
+  margin: 0;
+  margin-bottom: 0.5rem;
+}
+
+.workflow-box p {
+  font-size: 0.85rem;
+  color: #6c757d; /* Lighter text for subtitles */
+  margin: 0;
+}
+
+/* Custom Scrollbar for Modal Body (Day Mode) */
+.new-workflow-modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.new-workflow-modal-body::-webkit-scrollbar-track {
+  background: #f1f3f5;
+}
+
+.new-workflow-modal-body::-webkit-scrollbar-thumb {
+  background-color: #adb5bd;
+  border-radius: 10px;
+  border: 2px solid #f1f3f5;
+}
+
+/* Custom Scrollbar for horizontal containers (Day Mode) */
+.workflow-box-container::-webkit-scrollbar {
+  height: 8px;
+}
+.workflow-box-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.workflow-box-container::-webkit-scrollbar-thumb {
+  background-color: #ced4da;
+  border-radius: 10px;
+}
+
+
+/* popup */
+
+
+.toast-container.error {
+  background-color: #fef2f2; /* Light red background */
+  border-left: 5px solid #ef4444; /* Solid red left border */
+}
+
+.toast-container.error .toast-icon {
+  color: #ef4444; /* Red icon color */
+}
+
+.toast-container.error .toast-title {
+  color: #b91c1c; /* Darker red for the title */
+}
+
+/* src/pages/Workflow_Page_Editor.css */
+
+/* ... (all existing styles from the previous response) ... */
+
+/* Styles for Manage Schedules Modal */
+.modal-content.large {
+  width: 90%;
+  max-width: 1200px;
+}
+
+.schedules-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.schedules-table th,
+.schedules-table td {
+  border: 1px solid #444;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.schedules-table th {
+  background-color: #3a3a3a;
+  font-weight: 600;
+}
+
+.schedules-table tbody tr:nth-child(even) {
+  background-color: #2c2c2c;
+}
+
+.schedules-table tbody tr:hover {
+  background-color: #384252;
+}
+
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #fff;
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+.status-pill.active {
+  background-color: #28a745; /* Green */
+}
+
+.status-pill.inactive {
+  background-color: #6c757d; /* Gray */
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.schedule-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.schedule-actions .action-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.schedule-actions .action-btn:hover {
+  color: #fff;
+}
+
+.schedule-actions .delete-btn:hover {
+  color: #dc3545; /* Red */
+}

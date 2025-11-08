@@ -1,0 +1,125 @@
+/* src/components/IfElseNode.css */
+
+.if-else-node {
+  width: 180px;
+  height: 80px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* --- HOVER ACTIONS --- */
+
+/* Container for the action buttons */
+.if-else-node .if-else-node-actions {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  display: flex;
+  gap: 4px;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.2s ease-in-out;
+  pointer-events: none; /* Can't be clicked when invisible */
+  z-index: 10; /* Ensure buttons are on top of other elements */
+}
+
+/* Show the action buttons when the node is hovered */
+.if-else-node:hover .if-else-node-actions {
+  opacity: 1;
+  pointer-events: auto; /* Make them clickable when visible */
+}
+
+/* Styles for the individual action buttons (run, delete) */
+.if-else-node .action-button {
+  width: 24px;
+  height: 24px;
+  background-color: #4a5568; /* Neutral dark grey */
+  color: white;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.if-else-node .action-button:hover {
+  background-color: #2d3748; /* Darker on hover */
+  transform: scale(1.1);
+}
+
+.if-else-node .action-button svg {
+  width: 12px;
+  height: 12px;
+}
+
+
+/* --- NODE HEADER & CONTENT --- */
+
+.if-else-node .if-else-node-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  height: 100%; /* Ensure header takes full height for vertical alignment */
+}
+
+.if-else-node .if-else-node-header .icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.if-else-node .if-else-node-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.if-else-node .if-else-node-title span {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+.if-else-node .if-else-node-title .subtitle {
+  font-size: 11px;
+  color: #888;
+  font-weight: 400;
+}
+
+
+/* --- HANDLES & LABELS --- */
+
+.if-else-node .handle-if-else {
+  width: 10px;
+  height: 10px;
+  background: #9ca3af;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #e2e8f0;
+}
+
+.if-else-node .handle-label {
+  position: absolute;
+  right: 18px;
+  font-size: 12px;
+  color: #6b7280;
+  pointer-events: none;
+}
+
+.if-else-node .handle-label-true {
+  top: 35%;
+  transform: translateY(-50%);
+}
+
+.if-else-node .handle-label-false {
+  top: 65%;
+  transform: translateY(-50%);
+}

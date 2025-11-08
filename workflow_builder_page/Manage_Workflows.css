@@ -1,0 +1,282 @@
+/* Your provided styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+
+.modal-content {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 700px; /* Increased width for better layout */
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #dee2e6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #212529;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  color: #adb5bd;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.modal-close-btn:hover {
+  color: #495057;
+}
+
+.modal-body {
+  padding: 16px 24px;
+  overflow-y: auto;
+  color: #212529;
+}
+
+
+
+.no-workflows-message {
+  text-align: center;
+  color: #868e96;
+  padding: 40px 0;
+}
+
+.workflow-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.workflow-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.workflow-item:not(:last-child) {
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.workflow-item:hover {
+  background-color: #f8f9fa;
+}
+
+.workflow-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-right: 1rem;
+}
+
+.workflow-name {
+  font-weight: 500;
+  color: #212529;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workflow-date {
+  font-size: 0.8rem;
+  color: #868e96;
+  margin-top: 4px;
+}
+
+.workflow-actions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  background: #f1f3f5;
+  border: 1px solid #dee2e6;
+  color: #495057;
+  cursor: pointer;
+  width: 36px; /* Set fixed size */
+  height: 36px; /* Set fixed size */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.execute-btn:hover {
+  background-color: #5a67d8; /* Indigo */
+  border-color: #5a67d8;
+}
+
+.load-btn:hover {
+  background-color: #7e22ce; /* Purple */
+  border-color: #a855f7;
+}
+
+.delete-btn:hover {
+  background-color: #be123c; /* Red */
+  border-color: #f43f5e;
+}
+
+/* Pagination Styles */
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid #dee2e6;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pagination-button {
+  padding: 6px 12px;
+  font-size: 14px;
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  color: #495057;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination-button:hover:not(:disabled) {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.pagination-button:disabled {
+  color: #adb5bd;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.pagination-info {
+  color: #495057;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+.modal-action-btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 1px solid #444;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: #7e22ce;
+  color: #fff;
+}
+
+.modal-action-btn:hover {
+  background-color: #6b21a8;
+  border-color: #a855f7;
+}
+
+.modal-action-btn.secondary {
+  background-color: #333;
+  color: #ccc;
+}
+
+.modal-action-btn.secondary:hover {
+  background-color: #444;
+  border-color: #555;
+}
+
+
+
+.save-modal-actions {
+    display: flex
+;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/*  templates */
+
+
+
+
+
+
+
+
+
+
+
+/* Add these styles to your Manage_Workflows.css file */
+
+.modal-tabs {
+  display: flex;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 0 24px; /* Align with modal-body padding if it exists */
+  background-color: #f8f9fa;
+}
+
+.tab-btn {
+  padding: 12px 20px;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #555;
+  transition: all 0.2s ease-in-out;
+  margin-bottom: -1px; /* To make the bottom border overlap the container's border */
+}
+
+.tab-btn:hover {
+  background-color: #e9ecef;
+  color: #000;
+}
+
+.tab-btn.active {
+  color: #007bff; /* Your app's primary color */
+  border-bottom-color: #007bff;
+  font-weight: 600;
+}

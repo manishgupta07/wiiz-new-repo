@@ -1,0 +1,178 @@
+/* src/components/SwitchNode.css */
+.react-flow__node-switch-new {
+  display: flex;
+  align-items: stretch;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  height: auto;
+  min-height: 80px;
+  width: 180px;
+  position: relative;
+}
+
+.react-flow__node-switch-new .node-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  flex-grow: 1;
+  border-right: 1px solid #e5e7eb;
+}
+
+.react-flow__node-switch-new .node-icon {
+  font-size: 24px;
+  color: #3b82f6; /* Example color */
+}
+
+.react-flow__node-switch-new .node-label {
+  text-align: center;
+}
+
+.react-flow__node-switch-new .node-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111827;
+}
+
+.react-flow__node-switch-new .node-subtitle {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.react-flow__node-switch-new .node-outputs {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 65px; /* Fixed width for the output section */
+}
+
+.react-flow__node-switch-new .output-row {
+  display: flex;
+  align-items: center;
+  height: 25px;
+  position: relative;
+}
+
+.react-flow__node-switch-new .output-label {
+  width: 20px;
+  text-align: center;
+  font-size: 10px;
+  color: #6b7280;
+  font-family: monospace;
+}
+
+.react-flow__node-switch-new .output-line {
+  flex-grow: 1;
+  height: 1px;
+  background-color: #d1d5db;
+}
+
+.react-flow__node-switch-new .switch-node-handle {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  background: #fff !important;
+  border: 2px solid #9ca3af !important;
+}
+
+.react-flow__node-switch-new .switch-node-handle.target {
+  left: -7px;
+}
+
+.react-flow__node-switch-new .switch-node-handle.source {
+  right: -7px;
+}
+
+.react-flow__node-switch-new .add-case-button {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background-color: #fff;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: absolute;
+  right: -10px;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.react-flow__node-switch-new .add-case-button:hover {
+  background-color: #3b82f6;
+  color: #fff;
+  border-color: #3b82f6;
+}
+
+.react-flow__node-switch-new .output-row.default-row .output-label {
+    font-weight: bold;
+}
+
+
+
+
+
+
+
+
+
+/* --- NEW & IMPROVED CSS --- */
+
+/* Main node container */
+.react-flow__node-switch-new {
+  position: relative; /* This is crucial for positioning the buttons */
+  transition: all 0.2s ease-in-out; /* Smooth transition for hover effects */
+}
+
+/* Add a subtle scale and shadow effect when hovering over the node */
+.react-flow__node-switch-new:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Container for the Run/Delete action buttons */
+.node-actions-switch {
+  position: absolute;
+  top: -12px;      /* Position ABOVE the node's top edge */
+  right: -12px;     /* Position to the RIGHT of the node's edge */
+  display: flex;
+  gap: 5px;
+  z-index: 100;     /* High z-index to ensure they are on top */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Make buttons visible on hover */
+.react-flow__node-switch-new:hover .node-actions-switch {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* Style for the individual buttons (Play, Trash) */
+.node-actions-switch button {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+  color: #555;
+}
+
+.node-actions-switch button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+  border-color: #007bff;
+  color: #007bff;
+}

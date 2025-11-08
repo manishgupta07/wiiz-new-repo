@@ -1,0 +1,175 @@
+/* src/pages/CustomNode.css */
+
+.custom-node {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 15px;
+  width: 220px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease-in-out;
+  position: relative; /* This is CRUCIAL for positioning child elements */
+}
+
+.custom-node:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.node-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.node-icon-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.node-title-subtitle {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: #888;
+}
+
+.node-content p {
+  font-size: 12px;
+  color: #555;
+  margin: 5px 0 0 0;
+  padding: 5px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* --- MODIFICATION START: Styles for Floating Action Buttons --- */
+
+.node-actions {
+  /* Positioning */
+  position: absolute;
+  top: -12px;
+  right: -8px;
+
+  /* Appearance */
+  display: flex;
+  gap: 4px;
+  background: #ffffff;
+  padding: 4px;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e2e8f0;
+  z-index: 10; /* Ensure buttons are on top of other nodes/edges */
+
+  /* Hide by default */
+  opacity: 0;
+  transform: translateY(5px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Show on hover of the parent node */
+.custom-node:hover .node-actions {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* --- MODIFICATION END --- */
+
+
+.action-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #aaa;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, transform 0.1s ease;
+  width: 24px;   /* Give buttons a consistent size */
+  height: 24px;
+  border-radius: 50%;
+}
+
+.action-button:hover {
+  color: #333;
+  background-color: #f0f0f0; /* Add a subtle hover background */
+  transform: scale(1.1);
+}
+
+.debug-mode-indicator {
+    position: absolute;
+    bottom: 2px;
+    right: 5px;
+    background-color: rgba(239, 68, 68, 0.8);
+    color: white;
+    font-size: 8px;
+    font-weight: bold;
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
+/* --- Styles specific to AI Agent Node --- */
+.ai-agent-node {
+  height: 80px; /* Adjust height to make space for bottom handle */
+  padding-bottom: 25px; /* Add padding for the bottom label */
+  box-sizing: border-box;
+  position: relative; /* Needed for absolute positioning of labels */
+}
+
+.handle-ai-agent.handle-bottom {
+  top: auto;
+  bottom: -6px; /* Position handle outside the node body */
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.handle-label {
+    position: absolute;
+    font-size: 10px;
+    color: #777;
+    background-color: #f0f0f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    pointer-events: none; /* So it doesn't interfere with dragging */
+}
+
+.handle-label-left {
+    left: -35px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.handle-label-right {
+    right: -38px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.handle-label-bottom {
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+/* --- START: ADD THIS BLOCK --- */
+/* Styles for the single top handle on Tool Nodes */
+.handle-tool-top {
+  top: -6px; /* Position handle outside the node body */
+  left: 50%;
+  transform: translateX(-50%);
+}
+/* --- END: ADD THIS BLOCK --- */
